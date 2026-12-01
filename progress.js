@@ -11,7 +11,6 @@
     'sb_publishable_fx7AOQeXAmJavxqUZt4FOQ_i_SobgIP';
 
   // Questions currently implemented
-  const QUESTION_IDS = 
 const QUESTION_IDS = [
   'm1_l2_q01',
   'm1_l2_q02',
