@@ -12,9 +12,9 @@
 
   // Questions currently implemented
   const QUESTION_IDS = [
-    'module1_basic_properties_q1',
-    'module1_basic_properties_q2',
-    "module1_basic_properties_q3"
+    'm1_l2_q01',
+  'm1_l2_q02',
+  'm1_l2_q03'
   ];
 
   // Prevent duplicate progress boxes
