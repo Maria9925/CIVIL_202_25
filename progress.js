@@ -11,11 +11,23 @@
     'sb_publishable_fx7AOQeXAmJavxqUZt4FOQ_i_SobgIP';
 
   // Questions currently implemented
-  const QUESTION_IDS = [
-    'm1_l2_q01',
+  const QUESTION_IDS = 
+const QUESTION_IDS = [
+  'm1_l2_q01',
   'm1_l2_q02',
-  'm1_l2_q03'
-  ];
+  'm1_l2_q03',
+  'm1_l2_q04',
+  'm1_l2_q05',
+  'm1_l2_q06',
+  'm1_l2_q07',
+  'm1_l2_q08',
+  'm1_l2_q09',
+  'm1_l2_q10',
+  'm1_l2_q11',
+  'm1_l2_q12',
+  'm1_l2_q13'
+];
+
 
   // Prevent duplicate progress boxes
   if (document.getElementById('civil202-progress-root')) {
