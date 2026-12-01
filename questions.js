@@ -28,7 +28,7 @@
   const QUESTIONS = [
     {
       heading: 'Question 1',
-      id: 'module1_basic_properties_q1',
+id: 'm1_l2_q01',
       videoUrl: null,
       fields: [
         {
@@ -40,7 +40,7 @@
     },
     {
       heading: 'Question 2',
-      id: 'module1_basic_properties_q2',
+      id: 'm1_l2_q02',
       videoUrl: null,
       fields: [
         {
@@ -67,7 +67,7 @@
     },
     {
       heading: 'Question 3',
-      id: 'module1_basic_properties_q3',
+      id: 'm1_l2_q03',
       videoUrl: null,
       fields: [
         {
