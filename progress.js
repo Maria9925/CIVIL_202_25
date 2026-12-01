@@ -173,22 +173,33 @@
 
     const events = data || [];
 
-    let completed = 0;
 
-    for (const id of QUESTION_IDS) {
-      const attempts = events.filter(event =>
-        event.question_id === id &&
-        event.event_type === 'attempt'
-      );
+let completed = 0;
 
-      const correct = attempts.some(event =>
-        event.is_correct === true
-      );
+for (const id of QUESTION_IDS) {
 
-      if (correct || attempts.length >= 2) {
-        completed++;
-      }
-    }
+  const questionEvents = events.filter(event =>
+    event.question_id === id
+  );
+
+  // Correct answer
+  const correct = questionEvents.some(event =>
+    event.event_type === 'attempt' &&
+    event.is_correct === true
+  );
+
+  // Worked solution viewed
+  const viewedSolution = questionEvents.some(event =>
+    event.event_type === 'solution_viewed'
+  );
+
+  // A question is completed when the student
+  // answers correctly OR reviews the solution.
+  if (correct || viewedSolution) {
+    completed++;
+  }
+}
+
 
     const total = QUESTION_IDS.length;
 
