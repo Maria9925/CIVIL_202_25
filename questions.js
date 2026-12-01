@@ -1,1257 +1,435 @@
-
-/* CIVIL202 — question practice and learning events
-   Load AFTER progress.js.
-   Learning scores are NOT displayed.
+/* CIVIL202 · Module 1 / Lecture 2 · Q1–Q13
+   Uses the original Jupyter Book HTML for questions, hints,
+   answers, videos and worked solutions.
+   Load AFTER progress.js. The first two attempts are saved;
+   further practice remains unlimited and is not saved.
+   Learning Score is never displayed.
 */
-
 (async () => {
   'use strict';
-
-  // =====================================================
-  // 1. SUPABASE CONFIGURATION
-  // =====================================================
-
-  const URL =
-    'https://kaflloebqtgwstcpnywa.supabase.co';
-
-  const KEY =
-    'sb_publishable_fx7AOQeXAmJavxqUZt4FOQ_i_SobgIP';
-
-  if (!location.pathname.endsWith(
-    '/Module1FluidProperties_SolV2.html'
-  )) return;
-
-  // =====================================================
-  // 2. QUESTION CONFIGURATION
-  // =====================================================
+  const URL = 'https://kaflloebqtgwstcpnywa.supabase.co';
+  const KEY = 'sb_publishable_fx7AOQeXAmJavxqUZt4FOQ_i_SobgIP';
+  if (!location.pathname.endsWith('/Module1FluidProperties_SolV2.html')) return;
 
   const QUESTIONS = [
-    {
-      heading: 'Question 1',
-id: 'm1_l2_q01',
-      videoUrl: null,
-      fields: [
-        {
-          label: 'Specific weight (N/m³)',
-          answer: 9.81 / 0.70,
-          tolerance: 0.05
-        }
-      ]
-    },
-    {
-      heading: 'Question 2',
-      id: 'm1_l2_q02',
-      videoUrl: null,
-      fields: [
-        {
-          label: 'Weight (kN)',
-          answer: 11.77,
-          tolerance: 0.05
-        },
-        {
-          label: 'Mass density (kg/m³)',
-          answer: 1261,
-          tolerance: 2
-        },
-        {
-          label: 'Specific weight (kN/m³)',
-          answer: 12.36,
-          tolerance: 0.05
-        },
-        {
-          label: 'Specific gravity',
-          answer: 1.26,
-          tolerance: 0.02
-        }
-      ]
-    },
-    {
-      heading: 'Question 3',
-      id: 'm1_l2_q03',
-      videoUrl: null,
-      fields: [
-        {
-          label: 'Weight (N)',
-          answer: 3.83,
-          tolerance: 0.05
-        }
-      ]
-    }
+    { number:1, id:'m1_l2_q01', fields:[
+      ['Specific weight (N/m³)', 9.81/0.70, 0.05] ] },
+    { number:2, id:'m1_l2_q02', fields:[
+      ['Weight (kN)', 11.772, 0.05],
+      ['Mass density (kg/m³)', 1200/0.952, 2],
+      ['Specific weight (kN/m³)', (1200/0.952)*9.81/1000, 0.05],
+      ['Specific gravity', (1200/0.952)/1000, 0.02] ] },
+    { number:3, id:'m1_l2_q03', fields:[
+      ['Weight (N)', 2600*9.81*0.00015, 0.05] ] },
+    { number:4, id:'m1_l2_q04', fields:[
+      ['Density (kg/m³)', 16/9.81, 0.03],
+      ['Specific volume (m³/kg)', 9.81/16, 0.02],
+      ['Specific gravity relative to air', 16/12, 0.02] ] },
+    { number:5, id:'m1_l2_q05', fields:[
+      ['Mass density (kg/m³)', 900, 2],
+      ['Weight (N)', 900*9.81*0.003, 0.15],
+      ['Specific volume (m³/kg)', 1/900, 0.00002] ] },
+    { number:6, id:'m1_l2_q06', fields:[
+      ['Mass density (kg/m³)', 1200, 2],
+      ['Specific weight (N/m³)', 11772, 30],
+      ['Volumetric flow rate (m³/s)', 2000/(1200*6*3600), 0.000001] ] },
+    { number:7, id:'m1_l2_q07', fields:[
+      ['Specific weight (N/m³)', 340000/(287*(50+273.15))*9.81, 0.3],
+      ['Density (kg/m³)', 340000/(287*(50+273.15)), 0.05],
+      ['Specific volume (m³/kg)', (287*(50+273.15))/340000, 0.015] ] },
+    { number:8, id:'m1_l2_q08', fields:[
+      ['Specific weight (N/m³)', 300000/(287*(15+273.15))*9.81, 0.3],
+      ['Density (kg/m³)', 300000/(287*(15+273.15)), 0.05],
+      ['Specific volume (m³/kg)', (287*(15+273.15))/300000, 0.015] ] },
+    { number:9, id:'m1_l2_q09', fields:[
+      ['(a) Specific weight (N/m³)', 50000/(260*(20+273.15))*9.81, 0.08],
+      ['(a) Density (kg/m³)', 50000/(260*(20+273.15)), 0.015],
+      ['(a) Specific volume (m³/kg)', (260*(20+273.15))/50000, 0.03],
+      ['(b) Pressure at 0°C (kPa)', 50*(273.15/(20+273.15)), 0.3] ] },
+    { number:10, id:'m1_l2_q10', fields:[
+      ['(a) Vapour specific weight (N/m³)', 3500/(462*(30+273.15))*9.81, 0.02],
+      ['(b) Dry-air partial pressure (kPa)', 98.5, 0.2],
+      ['(b) Dry-air specific weight (N/m³)', 98500/(287*(30+273.15))*9.81, 0.12],
+      ['(c) Total atmospheric specific weight (N/m³)',
+        (3500/(462*(30+273.15))+98500/(287*(30+273.15)))*9.81, 0.12] ] },
+    { number:11, id:'m1_l2_q11', fields:[
+      ['Required pressure (MPa)', 64.2, 0.5] ] },
+    { number:12, id:'m1_l2_q12', fields:[
+      ['Volume reduction (%)', 100/26200*100, 0.03] ] },
+    { number:13, id:'m1_l2_q13', fields:[
+      ['Final column length (mm)',
+        500*(1-(2000/(Math.PI*(0.015**2)/4))/2.21e9), 1] ] }
   ];
-
-  // =====================================================
-  // 3. LOAD SUPABASE
-  // =====================================================
 
   if (!window.supabase) {
     const script = document.createElement('script');
-
-    script.src =
-      'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
-
+    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
     try {
-      await new Promise((resolve, reject) => {
-        script.onload = resolve;
-        script.onerror = reject;
+      await new Promise((resolve,reject) => {
+        script.onload = resolve; script.onerror = reject;
         document.head.append(script);
       });
-    } catch (e) {
-      console.error('Supabase failed to load', e);
-      return;
-    }
+    } catch (error) { console.error('CIVIL202: Supabase unavailable',error); return; }
   }
-
   const db = window.supabase.createClient(URL, KEY);
+  const { data:{user}, error:authError } = await db.auth.getUser();
+  const lecture = document.getElementById(
+    'problems-for-lecture-2-basic-fluid-properties-ideal-gas-law-compressibility-of-liquids-and-surface-tension'
+  );
+  if (!lecture) { console.error('CIVIL202: Lecture 2 not found'); return; }
 
-  const {
-    data: { user },
-    error: authError
-  } = await db.auth.getUser();
-
-  const headings = [
-    ...document.querySelectorAll('main h4, article h4')
-  ];
-
-  // =====================================================
-  // 4. BUTTON STYLE
-  // =====================================================
-
-  const buttonStyle = `
-    margin: 6px 10px 4px 0;
-    padding: 9px 16px;
-    border: 1px solid #247c67;
-    border-radius: 6px;
-    background: white;
-    color: #195b4d;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s ease;
+  // Keep styles separate from Jupyter Book's original CSS.
+  const stylesheet = document.createElement('style');
+  stylesheet.textContent = `
+    .civil-question-card { background:#fcfcfc; border:1px solid #dfe2e5;
+      border-radius:18px; padding:20px; margin:18px 0; color:#293241; }
+    .civil-card-header { display:flex; gap:12px; justify-content:space-between;
+      align-items:center; margin-bottom:12px; }
+    .civil-card-header h4 { margin:0!important; font-size:21px; }
+    .civil-status { display:inline-block; background:#f0f1f2; color:#58616b;
+      border-radius:30px; padding:5px 12px; font:600 12px system-ui,sans-serif;
+      white-space:nowrap; }
+    .civil-statement { line-height:1.65; margin-bottom:12px; }
+    .civil-statement > p { margin:8px 0 12px; }
+    .civil-help-actions { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+    .civil-btn { border:1px solid #d5d9dc!important; border-radius:28px!important;
+      padding:9px 15px!important; background:#fff!important; color:#505a63!important;
+      cursor:pointer; font-weight:600; font-size:14px; }
+    .civil-btn:hover:not(:disabled) { background:#edf1f2!important; border-color:#aeb9bf!important; }
+    .civil-btn:disabled { opacity:.55; cursor:not-allowed; }
+    .civil-answer-row { display:flex; align-items:flex-end; flex-wrap:wrap; gap:10px; margin:12px 0; }
+    .civil-fields { display:flex; gap:10px; flex-wrap:wrap; flex:1 1 350px; }
+    .civil-fields label { display:flex; flex-direction:column; flex:1 1 170px;
+      min-width:160px; gap:5px; color:#505a63; font-size:14px; font-weight:600; }
+    .civil-fields input { width:100%; border:1px solid #d5d9dc; border-radius:28px;
+      padding:11px 15px; background:#fff; color:#25313a; font-size:15px; }
+    .civil-check-button { border:1px solid #607783!important; border-radius:28px!important;
+      background:#607783!important; color:white!important; padding:12px 18px!important;
+      cursor:pointer; font-weight:600; }
+    .civil-check-button:hover:not(:disabled) { background:#405762!important; }
+    .civil-check-button:disabled { opacity:.55; cursor:not-allowed; }
+    .civil-feedback:not(:empty) { padding:12px 16px; border-radius:9px;
+      border:1px solid #d7e0e9; background:#f0f4f8; color:#485a72;
+      font-weight:600; margin:12px 0; }
+    .civil-feedback.is-correct { background:#edf7f2; border-color:#cde5d6; color:#285f45; }
+    .civil-feedback.is-incorrect { background:#fff8ea; border-color:#eaddbd; color:#775522; }
+    .civil-panel { padding:16px; margin:12px 0; border-radius:9px;
+      background:#f5f8f7; border:1px solid #d7dfdd; }
+    .civil-panel > strong { display:block; margin-bottom:12px; }
+    .civil-option-list { display:flex; flex-direction:column; gap:8px; }
+    .civil-option-list .civil-btn { width:100%; text-align:left; border-radius:9px!important; }
+    .civil-radio-row { display:flex; gap:10px; align-items:center; padding:7px 0; cursor:pointer; }
+    .civil-radio-row input { width:auto!important; margin:0!important; accent-color:#247c67; }
+    .civil-review { margin-top:14px; }
+    .civil-review > p { font-weight:600; }
+    .civil-review details { margin-bottom:12px; }
+    .civil-review .cell { margin:10px 0; }
+    @media(max-width:600px) {
+      .civil-question-card { padding:15px; }
+      .civil-answer-row { flex-direction:column; align-items:stretch; }
+      .civil-fields { flex-basis:auto; }
+      .civil-check-button { width:100%; }
+    }
   `;
+  document.head.append(stylesheet);
 
-  function makeButton(label, callback) {
-    const button = document.createElement('button');
-
-    button.type = 'button';
-    button.textContent = label;
-    button.style.cssText = buttonStyle;
-
-    button.addEventListener('mouseenter', () => {
-      if (!button.disabled) {
-        button.style.background = '#dcefe9';
-      }
-    });
-
-    button.addEventListener('mouseleave', () => {
-      button.style.background = 'white';
-    });
-
-    button.addEventListener('click', callback);
-
-    return button;
+  function button(label, callback, className='civil-btn') {
+    const el=document.createElement('button');
+    el.type='button'; el.className=className; el.textContent=label;
+    el.addEventListener('click',callback); return el;
   }
-
-   
-const cardStyles = document.createElement('style');
-
-cardStyles.textContent = `
-  .civil-question-card {
-    background: #fcfcfc !important;
-    border: 1px solid #dfe2e5 !important;
-    border-radius: 18px !important;
-    padding: 20px !important;
-    margin: 20px 0 !important;
-    color: #293241 !important;
+  function show(el) {
+    el.hidden=false; el.style.removeProperty('display');
+    if(el.matches('details')) el.open=true;
   }
-
-  .civil-status {
-  background: #f0f1f2;
-  border-radius: 30px;
-  padding: 5px 12px;
-  font-size: 12px;
-  color: #58616b;
-  white-space: nowrap;
-}
-
-  .civil-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
+  function hide(el) {
+    if(el.matches('details')) el.open=false;
+    el.style.display='none';
   }
-
-  .civil-card-heading h4 {
-    margin: 4px 0 0 !important;
-    font-size: 21px;
-    color: #293241;
+  function headingNumber(h) {
+    return Number(h.textContent.match(/^Question\s+(\d+)\b/i)?.[1]);
   }
-
-  .civil-card-subtitle {
-    font-size: 12px;
-    color: #737980;
-  }
-
-  .civil-status {
-    background: #f0f1f2;
-    border-radius: 30px;
-    padding: 5px 12px;
-    font-size: 12px;
-    color: #58616b;
-    white-space: nowrap;
-  }
-
-  .civil-question-card > p {
-    margin: 8px 0 16px;
-    line-height: 1.6;
-  }
-
-  .civil-help-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 14px 0;
-  }
-
-  .civil-help-actions button {
-    border: 1px solid #d5d9dc !important;
-    border-radius: 30px !important;
-    background: #fff !important;
-    color: #505a63 !important;
-    padding: 7px 14px !important;
-    margin: 0 !important;
-  }
-
-  .civil-help-actions button:hover {
-    background: #edf1f2 !important;
-    border-color: #aeb9bf !important;
-  }
-
-  .civil-answer-row {
-    display: flex;
-    align-items: flex-end;
-    gap: 10px;
-    margin: 12px 0;
-  }
-
-  .civil-fields {
-    display: flex;
-    flex-wrap: wrap;
-    flex: 1;
-    gap: 12px;
-    min-width: 0;
-  }
-
-  .civil-fields label {
-    flex: 1 1 170px;
-    margin: 0 !important;
-    color: #505a63;
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  .civil-fields input {
-    width: 100% !important;
-    border: 1px solid #d5d9dc !important;
-    border-radius: 30px !important;
-    background: white;
-    padding: 12px 16px !important;
-    font-size: 15px;
-  }
-  .civil-feedback:not(:empty) {
-  padding: 12px 16px;
-  border-radius: 9px;
-  margin: 14px 0;
-  font-weight: 600;
-  line-height: 1.5;
-  border: 1px solid #d7e0e9;
-  background: #f0f4f8;
-  color: #485a72;
-}
-
-.civil-feedback.is-correct {
-  background: #edf7f2;
-  border-color: #cde5d6;
-  color: #285f45;
-}
-
-.civil-feedback.is-incorrect {
-  background: #fff8ea;
-  border-color: #eaddbd;
-  color: #775522;
-}
-
-  .civil-check-button {
-    border-radius: 30px !important;
-    border: 1px solid #607783 !important;
-    background: #607783 !important;
-    color: white !important;
-    padding: 12px 18px !important;
-    margin: 0 !important;
-    white-space: nowrap;
-  }
-
-  .civil-check-button:hover:not(:disabled) {
-    background: #405762 !important;
-  }
-
-  .civil-check-button:disabled {
-    background: #edf0f1 !important;
-    border-color: #edf0f1 !important;
-    color: #92999e !important;
-    cursor: not-allowed;
-  }
-
-  /* Correct answer - soft green */
-  .civil-status.status-correct {
-    background: #dff3e8;
-    color: #276749;
-  }
-
-  /* Incorrect answer - soft yellow */
-  .civil-status.status-retry {
-    background: #fff2d9;
-    color: #986719;
-  }
-
-  /* Additional practice - soft blue */
-  .civil-status.status-practising {
-    background: #e8eff8;
-    color: #4b6485;
-  }
-
-  /* Mobile layout */
-  @media (max-width: 600px) {
-
-    .civil-question-card {
-      padding: 15px !important;
-    }
-
-    .civil-answer-row {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .civil-check-button {
-      width: 100%;
-    }
-
-  }
-`;
-
-document.head.append(cardStyles);
-
-
-  // =====================================================
-  // 5. PROCESS EACH QUESTION
-  // =====================================================
-
+  const allSections=[...lecture.querySelectorAll('section')];
   for (const config of QUESTIONS) {
-
-    const heading = headings.find(h =>
-      h.textContent.trim().startsWith(
-        config.heading + ' ('
-      ) ||
-      h.textContent.trim() === config.heading
-    );
-
-    if (!heading) {
-      console.warn('Missing heading', config.heading);
-      continue;
+    // Restrict to Lecture 2, not a matching Q1 in another lecture.
+    const section=allSections.find(s => {
+      const h=[...s.children].find(el=>el.tagName==='H4');
+      return h && headingNumber(h)===config.number;
+    });
+    if (!section) { console.warn('CIVIL202: missing Lecture 2 Q'+config.number); continue; }
+    const heading=[...section.children].find(el=>el.tagName==='H4');
+    const children=[...section.children];
+    const answer=children.find(el=>el.tagName==='DETAILS' &&
+      el.querySelector('summary')?.textContent.trim().toLowerCase().startsWith('answer'));
+    const hints=children.filter(el=>el.tagName==='DETAILS' &&
+      el.querySelector('summary')?.textContent.trim().toLowerCase().startsWith('hint'));
+    if (!answer || !hints.length) {
+      console.warn('CIVIL202: missing answer/hint Q'+config.number); continue;
     }
 
-    const section = heading.closest('section');
-
-    if (!section) continue;
-
-    // =====================================================
-    // 6. FIND HINT, ANSWER AND SOLUTION
-    // =====================================================
-
-    const dropdowns = [
-      ...section.querySelectorAll('details')
-    ];
-
-    const findDropdown = word =>
-      dropdowns.find(d =>
-        d.querySelector('summary')
-          ?.textContent.trim()
-          .toLowerCase()
-          .startsWith(word)
-      );
-
-    const hint = findDropdown('hint');
-    const answer = findDropdown('answer');
-
-    if (!hint || !answer) {
-      console.warn(
-        'Missing hint/answer',
-        config.heading
-      );
-      continue;
-    }
-
-    const solutionTitle = [
-      ...section.children
-    ].find(el =>
-      el.tagName === 'P' &&
-      el.textContent.trim().toLowerCase() === 'solution'
-    );
-
-    const candidate =
-      solutionTitle?.nextElementSibling;
-
-    const solutionCell =
-      candidate?.classList.contains('cell')
-        ? candidate
-        : null;
-
-    const solutionParts = [
-      solutionTitle,
-      solutionCell
-    ].filter(Boolean);
-
-    for (const element of [
-      hint,
-      answer,
-      ...solutionParts
-    ]) {
-      if (element.matches('details')) {
-        element.open = false;
+    // Videos are inside Hint dropdowns; use separate buttons and hide the old links.
+    const videoLinks=hints.flatMap(h=>[...h.querySelectorAll('a[href]')]
+      .filter(a=>/panopto|youtu\.be|youtube|vimeo/i.test(a.href)));
+    const videoUrls=[...new Set(videoLinks.map(a=>a.href))];
+    videoLinks.forEach(a => {
+      if(a.parentElement?.tagName==='P' && a.parentElement.textContent.trim()===a.textContent.trim()) {
+        a.parentElement.style.display='none';
       }
-
-      element.style.display = 'none';
-    }
-
-    function reveal(element) {
-      element.style.removeProperty('display');
-      element.hidden = false;
-
-      if (element.matches('details')) {
-        element.open = true;
-      }
-    }
-
-    // =====================================================
-    // 7. FIND OPTIONAL VIDEO
-    // =====================================================
-
-    const existingVideo = section.querySelector(
-      'a[href*="panopto"], ' +
-      'a[href*="youtube"], ' +
-      'a[href*="youtu.be"], ' +
-      'a[href*="vimeo"]'
-    );
-
-    const videoUrl =
-      config.videoUrl ||
-      existingVideo?.href ||
-      null;
-
-    // =====================================================
-    // 8. CREATE QUESTION BOX
-    // =====================================================
-
-    const box = document.createElement('div');
-
-    box.style.cssText = `
-      border: 1px solid #b7c8c7;
-      border-radius: 9px;
-      padding: 14px;
-      margin: 16px 0;
-      background: #f6fbfa;
-      color: #173d38;
-    `;
-
-     const answerRow = document.createElement('div');
-      answerRow.className = 'civil-answer-row';
-      
-      const fieldsGroup = document.createElement('div');
-      fieldsGroup.className = 'civil-fields';
-      
-      answerRow.append(fieldsGroup);
-      box.append(answerRow);
-
-    const inputs = config.fields.map(field => {
-
-      const wrap = document.createElement('label');
-
-      wrap.style.cssText = `
-        display: inline-flex;
-        flex-direction: column;
-        gap: 5px;
-        margin: 4px 12px 8px 0;
-      `;
-
-      const label = document.createElement('span');
-      label.textContent = field.label;
-
-      const input = document.createElement('input');
-
-      input.type = 'number';
-      input.step = 'any';
-      input.placeholder = 'Your answer';
-
-      input.style.cssText = `
-        padding: 8px;
-        border: 1px solid #889;
-        border-radius: 5px;
-        width: 175px;
-      `;
-
-      wrap.append(label, input);
-      fieldsGroup.append(wrap);
-
-      return input;
     });
 
-    // =====================================================
-    // 9. CREATE CONTROLS
-    // =====================================================
+    // Collect ALL solution blocks, including explanations wrapped in <details>.
+    // Q9 and Q10 have multiple solution sections.
+    const solutionElements=[];
+    children.forEach((el,index)=>{
+      if(el.tagName==='P' && el.textContent.trim().toLowerCase()==='solution') {
+        solutionElements.push(el);
+        let next=children[index+1];
+        while(next && (next.tagName==='DETAILS' ||
+          next.classList?.contains('cell'))) {
+          solutionElements.push(next);
+          next=children[children.indexOf(next)+1];
+        }
+      }
+    });
+    // Keep the part labels with their solutions for Q9 and Q10.
+    children.forEach(el => {
+      if(el.tagName==='P' && /^Question\s+\d+\s*\([a-z]\)/i.test(el.textContent.trim())) {
+        solutionElements.push(el);
+      }
+    });
+    const uniqueSolutions=children.filter(el=>solutionElements.includes(el));
+    if (!uniqueSolutions.length) console.warn('CIVIL202: solution not found Q'+config.number);
+    hide(answer); hints.forEach(hide); uniqueSolutions.forEach(hide);
 
-    const helpActions =
-      document.createElement('div');
+    const box=document.createElement('div'); box.className='civil-question-card';
+    const header=document.createElement('div'); header.className='civil-card-header';
+    const status=document.createElement('span'); status.className='civil-status';
+    status.textContent='Not started'; header.append(heading,status); box.append(header);
 
-    const check =
-      makeButton('Check answer', checkAnswer);
-
-    const feedback =
-      document.createElement('p');
-
-    feedback.setAttribute('role', 'status');
-     feedback.className = 'civil-feedback';
-
-    const choices =
-      document.createElement('div');
-
-    const reviewActions =
-      document.createElement('div');
-
-    box.insertBefore(helpActions, answerRow);
-   helpActions.className = 'civil-help-actions';
-   
-   check.classList.add('civil-check-button');
-   answerRow.append(check);
-   
-   box.append(
-     feedback,
-     choices,
-     reviewActions
-   );
-
-    box.classList.add('civil-question-card');
-
-const statement = [
-  ...section.children
-].find(el =>
-  el.tagName === 'P' &&
-  el !== solutionTitle
-);
-
-heading.insertAdjacentElement('afterend', box);
-
-const header = document.createElement('div');
-header.className = 'civil-card-header';
-
-const headerLeft = document.createElement('div');
-headerLeft.className = 'civil-card-heading';
-
-
-const status = document.createElement('span');
-status.className = 'civil-status';
-status.textContent = 'Not started';
-
-headerLeft.append(heading);
-header.append(headerLeft, status);
-
-box.prepend(header);
-
-if (statement) {
-  header.insertAdjacentElement('afterend', statement);
-}
-
-    // =====================================================
-    // 10. CHECK USER AUTHENTICATION
-    // =====================================================
-
-    if (authError || !user) {
-
-      feedback.textContent =
-        'Sign in from the main CIVIL202 page, ' +
-        'then reload this module.';
-
-      check.disabled = true;
-
-      inputs.forEach(input => {
-        input.disabled = true;
-      });
-
-      continue;
+    // Preserve every part of the original question, including figures and subparts.
+    const statement=document.createElement('div'); statement.className='civil-statement';
+    const firstAnswerIndex=children.indexOf(answer);
+    for(const node of children.slice(0,firstAnswerIndex)) {
+      if(node===heading || node.tagName==='HR') continue;
+      if(node.tagName==='P' || node.tagName==='FIGURE' || node.tagName==='DIV' ||
+         node.tagName==='UL' || node.tagName==='OL') statement.append(node);
     }
+    box.append(statement);
 
-    // =====================================================
-    // 11. LOAD PREVIOUS EVENTS
-    // =====================================================
+    const help=document.createElement('div'); help.className='civil-help-actions'; box.append(help);
+    const hintContent=document.createElement('div');
+    hints.forEach(el=>hintContent.append(el));
+    box.append(hintContent);
+    const row=document.createElement('div'); row.className='civil-answer-row';
+    const fields=document.createElement('div'); fields.className='civil-fields';
+    const inputs=config.fields.map(([label])=>{
+      const wrapper=document.createElement('label');
+      const name=document.createElement('span'); name.textContent=label;
+      const input=document.createElement('input'); input.type='number'; input.step='any';
+      input.placeholder='Your answer'; input.setAttribute('aria-label',label);
+      wrapper.append(name,input); fields.append(wrapper); return input;
+    });
+    const check=button('Check answer',checkAnswer,'civil-check-button');
+    row.append(fields,check); box.append(row);
+    const feedback=document.createElement('p'); feedback.className='civil-feedback';
+    feedback.setAttribute('role','status'); feedback.setAttribute('aria-live','polite');
+    const choices=document.createElement('div');
+    const reviewActions=document.createElement('div');
+    const answerContent=document.createElement('div');answerContent.append(answer);
+    const review=document.createElement('div'); review.className='civil-review';
+    uniqueSolutions.forEach(el=>review.append(el));
+    box.append(feedback,choices,reviewActions,answerContent,review);
+    section.insertBefore(box,section.firstChild);
 
-    const { data, error } = await db
-      .from('question_events')
-      .select(
-        'event_type,attempt_number,answer_value,' +
-        'is_correct,decision_after_error,' +
-        'difficulty_reason,created_at'
-      )
-      .eq('user_id', user.id)
-      .eq('question_id', config.id)
-      .order('created_at', {
-        ascending: true
-      });
-
-    if (error) {
-      feedback.textContent =
-        'Could not load progress: ' +
-        error.message;
-
-      check.disabled = true;
-      continue;
+    if(authError || !user) {
+      feedback.textContent='Please sign in from the CIVIL202 home page, then reload this module.';
+      inputs.forEach(i=>i.disabled=true);check.disabled=true;continue;
     }
+    const {data,error}=await db.from('question_events')
+      .select('event_type,attempt_number,answer_value,is_correct,decision_after_error,difficulty_reason,created_at')
+      .eq('user_id',user.id).eq('question_id',config.id)
+      .order('created_at',{ascending:true});
+    if(error) { feedback.textContent='Could not load question activity: '+error.message;
+      inputs.forEach(i=>i.disabled=true);check.disabled=true;continue; }
+    const events=data||[];
+    let busy=false, practiceResult=null;
+    const attempts=()=>events.filter(e=>e.event_type==='attempt');
+    const lastAttempt=()=>attempts().at(-1);
+    const lastIndex=()=>events.map(e=>e.event_type).lastIndexOf('attempt');
+    const afterLast=()=>events.slice(lastIndex()+1);
+    const hasEvent=type=>events.some(e=>e.event_type===type);
+    const decision=()=>afterLast().find(e=>e.event_type==='error_decision')?.decision_after_error;
+    const reason=()=>afterLast().find(e=>e.event_type==='difficulty_reported')?.difficulty_reason;
 
-    const events = data || [];
-    let busy = false;
-
-    const attempts = () =>
-      events.filter(
-        e => e.event_type === 'attempt'
-      );
-
-    const lastAttemptIndex = () =>
-      events.map(
-        e => e.event_type
-      ).lastIndexOf('attempt');
-
-    const sinceLastAttempt = () =>
-      events.slice(lastAttemptIndex() + 1);
-
-    const lastAttempt = () =>
-      attempts().at(-1);
-
-    const decisionAfterLast = () =>
-      sinceLastAttempt().find(
-        e => e.event_type === 'error_decision'
-      );
-
-    const reasonAfterLast = () =>
-      sinceLastAttempt().find(
-        e => e.event_type === 'difficulty_reported'
-      );
-
-    const ever = name =>
-      events.some(
-        e => e.event_type === name
-      );
-
-    // =====================================================
-    // 12. SAVE EVENTS
-    // =====================================================
-
-    async function save(row) {
-
-      if (busy) return false;
-
-      busy = true;
-
+    async function save(evt) {
+      if(busy) return false;
+      busy=true; check.disabled=true;
       try {
-
-        const record = {
-          ...row,
-          user_id: user.id,
-          question_id: config.id
-        };
-
-        const {
-          data: inserted,
-          error: writeError
-        } = await db
-          .from('question_events')
-          .insert(record)
-          .select(
-            'event_type,attempt_number,answer_value,' +
-            'is_correct,decision_after_error,' +
-            'difficulty_reason,created_at'
-          )
+        const {data:inserted,error:writeError}=await db.from('question_events')
+          .insert({...evt,user_id:user.id,question_id:config.id})
+          .select('event_type,attempt_number,answer_value,is_correct,decision_after_error,difficulty_reason,created_at')
           .single();
-
-        if (writeError) {
-          throw writeError;
-        }
-
-        events.push(inserted);
-
-        return true;
-
-      } catch (e) {
-
-        feedback.textContent =
-          'Could not save: ' + e.message;
-
-        return false;
-
-      } finally {
-        busy = false;
-      }
+        if(writeError) throw writeError;
+        events.push(inserted);return true;
+      } catch(e) { feedback.textContent='Could not save: '+e.message;return false; }
+      finally {busy=false;check.disabled=false;}
     }
-
-    // =====================================================
-    // 13. SHOW HINT
-    // =====================================================
-
+    function notify() { window.dispatchEvent(new Event('civil202-progress-updated')); }
+    function revealAnswer() { show(answer); }
+    function revealSolution() { uniqueSolutions.forEach(show); }
     async function showHint() {
-
-      if (!ever('hint_viewed')) {
-        const saved = await save({
-          event_type: 'hint_viewed'
-        });
-
-        if (!saved) return;
-      }
-
-      reveal(hint);
-      render();
+      // Register first view, not repeatedly each time a student clicks.
+      if(!hasEvent('hint_viewed') && !(await save({event_type:'hint_viewed'}))) return;
+      hints.forEach(show);render();
     }
-
-    // =====================================================
-    // 14. SHOW VIDEO
-    // =====================================================
-
-    async function showVideo() {
-
-      if (!videoUrl) return;
-
-      const tab = window.open(
-        'about:blank',
-        '_blank'
-      );
-
-      if (tab) tab.opener = null;
-
-      const saved = await save({
-        event_type: 'video_opened'
-      });
-
-      if (!saved) {
-        if (tab) tab.close();
-        return;
-      }
-
-      if (tab) {
-        tab.location.replace(videoUrl);
-      } else {
-        feedback.textContent =
-          'Video click saved. ' +
-          'Please allow pop-ups to open the video.';
-      }
-
-      render();
+    async function openVideo(url) {
+      // Open on direct click; store the event, not video watch time.
+      const tab=window.open('about:blank','_blank');
+      if(!tab) { feedback.textContent='Please allow pop-ups to open the video.'; return; }
+      tab.opener=null;
+      if(!(await save({event_type:'video_opened'}))) {tab.close();return;}
+      tab.location.replace(url);render();
     }
-
-    // =====================================================
-    // 15. SHOW CORRECT ANSWER
-    // =====================================================
-
     async function showAnswer() {
-
-      if (!ever('answer_viewed')) {
-        const saved = await save({
-          event_type: 'answer_viewed'
-        });
-
-        if (!saved) return;
-      }
-
-      reveal(answer);
-      render();
+      if(!hasEvent('answer_viewed') && !(await save({event_type:'answer_viewed'}))) return;
+      revealAnswer();render();
     }
-
-    // =====================================================
-    // 16. SHOW WORKED SOLUTION
-    // =====================================================
-
     async function showSolution() {
-
-      if (!ever('solution_viewed')) {
-        const saved = await save({
-          event_type: 'solution_viewed'
-        });
-
-        if (!saved) return;
+      // On a wrong answer, collect difficulty feedback before revealing solution.
+      const last=lastAttempt();
+      if(last && !last.is_correct && !reason()) {
+        if(decision()!=='show_solution') {
+          if(!(await save({event_type:'error_decision',decision_after_error:'show_solution'}))) return;
+        }
+        render();return;
       }
-
-      solutionParts.forEach(reveal);
-
-      window.dispatchEvent(
-        new Event('civil202-progress-updated')
+      if(!hasEvent('solution_viewed') && !(await save({event_type:'solution_viewed'}))) return;
+      revealSolution();notify();render();
+    }
+    async function choose(value) {
+      if(busy) return;
+      if(!(await save({event_type:'error_decision',decision_after_error:value}))) return;
+      if(value==='show_answer') {await showAnswer();}
+      // For show_solution, do NOT reveal it until feedback has been saved.
+      render();
+    }
+    function difficultyPanel() {
+      const panel=document.createElement('div');panel.className='civil-panel';
+      const title=document.createElement('strong');title.textContent='What was your main difficulty?';
+      const instruction=document.createElement('p');
+      instruction.textContent='Please submit your feedback to view the worked solution.';
+      panel.append(title,instruction);
+      const options=[
+        ['no_idea','I had no idea how to start'],
+        ['wrong_approach','I followed the wrong approach'],
+        ['calculation_error','I made a calculation error']
+      ];
+      let selected='';
+      const submit=button('Submit feedback',async()=>{
+        if(!selected) return;
+        submit.disabled=true;
+        const saved=await save({event_type:'difficulty_reported',difficulty_reason:selected});
+        if(saved) {await showSolution();} else {submit.disabled=false;}
+      });
+      submit.disabled=true;
+      for(const [value,label] of options) {
+        const item=document.createElement('label');item.className='civil-radio-row';
+        const radio=document.createElement('input');radio.type='radio';
+        radio.name='difficulty_'+config.id;radio.value=value;
+        radio.addEventListener('change',()=>{selected=value;submit.disabled=false;});
+        const span=document.createElement('span');span.textContent=label;
+        item.append(radio,span);panel.append(item);
+      }
+      panel.append(submit);return panel;
+    }
+    function actionPanel() {
+      const panel=document.createElement('div');panel.className='civil-panel';
+      const title=document.createElement('strong');
+      title.textContent='✕ Not quite! What would you like to do next?';
+      const opts=document.createElement('div');opts.className='civil-option-list';
+      opts.append(
+        button('I have no idea — show me the solution',()=>choose('show_solution')),
+        button('Let me try again',()=>choose('try_again')),
+        button('Show correct answer',()=>choose('show_answer'))
       );
-
-      render();
+      panel.append(title,opts);return panel;
     }
-
-    // =====================================================
-    // 17. CHOOSE ACTION AFTER ERROR
-    // =====================================================
-
-    async function chooseDecision(value) {
-
-      const saved = await save({
-        event_type: 'error_decision',
-        decision_after_error: value
-      });
-
-      if (!saved) return;
-
-      if (value === 'show_answer') {
-        await showAnswer();
-      }
-      
-      // When the student requests the solution,
-      // wait until their difficulty feedback is submitted.
-      
-      render();
+    function setStatus(label,bg,fg) {
+      status.textContent=label;
+      status.style.backgroundColor=bg;status.style.color=fg;
     }
-
-    // =====================================================
-    // 18. REPORT DIFFICULTY
-    // =====================================================
-
-    async function reportDifficulty(value) {
-
-      if (!value) return;
-
-      const saved = await save({
-        event_type: 'difficulty_reported',
-        difficulty_reason: value
-      });
-
-      if (saved) render();
+    function setFeedback(text,kind='') {
+      feedback.textContent=text;
+      feedback.classList.remove('is-correct','is-incorrect');
+      if(kind)feedback.classList.add(kind);
     }
-
-    // =====================================================
-    // 19. ADD BUTTONS
-    // =====================================================
-
-    function addChoices(target, labels) {
-
-      for (const [label, action] of labels) {
-        target.append(
-          makeButton(label, action)
-        );
-      }
-    }
-
-     
-   function createOptionBox(title) {
-     const panel = document.createElement('div');
-   
-     panel.style.cssText = `
-       background: #edf7f3;
-       border: 1px solid #c4ddd2;
-       border-radius: 9px;
-       padding: 16px;
-       margin: 12px 0;
-     `;
-   
-     const heading = document.createElement('p');
-     heading.textContent = title;
-   
-     heading.style.cssText = `
-       margin: 0 0 14px;
-       font-weight: 600;
-       color: #195b4d;
-     `;
-   
-     panel.append(heading);
-     return panel;
-   }
-   
-   function createRadioFeedback() {
-     const panel = createOptionBox(
-       'What was your main difficulty?'
-     );
-   
-     const options = [
-       ['no_idea', 'I had no idea how to start'],
-       ['wrong_approach', 'I followed the wrong approach'],
-       ['calculation_error', 'I made a calculation error']
-     ];
-   
-     const group = document.createElement('div');
-     const groupName = 'difficulty_' + config.id;
-   
-     let selected = '';
-   
-     options.forEach(([value, label]) => {
-       const row = document.createElement('label');
-   
-       row.style.cssText = `
-         display: flex;
-         align-items: center;
-         gap: 10px;
-         padding: 7px 0;
-         cursor: pointer;
-         color: #284c43;
-       `;
-   
-       const radio = document.createElement('input');
-       radio.type = 'radio';
-       radio.name = groupName;
-       radio.value = value;
-   
-       radio.style.cssText = `
-         width: auto;
-         margin: 0;
-         accent-color: #247c67;
-         cursor: pointer;
-       `;
-   
-       radio.addEventListener('change', () => {
-         selected = value;
-         submit.disabled = false;
-       });
-   
-       const text = document.createElement('span');
-       text.textContent = label;
-   
-       row.append(radio, text);
-       group.append(row);
-     });
-   
-     const submit = makeButton(
-       'Submit feedback',
-       async () => {
-         if (!selected) return;
-   
-         submit.disabled = true;
-   
-         const saved = await save({
-           event_type: 'difficulty_reported',
-           difficulty_reason: selected
-         });
-   
-         if (saved) {
-
-           // Show the solution only after feedback is saved
-           await showSolution();
-         
-           render();
-         
-         } else {
-         
-           submit.disabled = false;
-         
-         }
-       }
-     );
-   
-     submit.disabled = true;
-   
-     panel.append(group, submit);
-     return panel;
-   }
-
-
-    // =====================================================
-    // 20. UPDATE QUESTION INTERFACE
-    // =====================================================
-
     function render() {
-
-       feedback.classList.remove(
-        'is-correct',
-        'is-incorrect'
-      );
-
-      choices.replaceChildren();
-      reviewActions.replaceChildren();
-      helpActions.replaceChildren();
-
-      helpActions.append(
-        makeButton('Show hint', showHint)
-      );
-
-      if (videoUrl) {
-        helpActions.append(
-          makeButton('Show video', showVideo)
-        );
-      }
-
-      if (ever('hint_viewed')) {
-        reveal(hint);
-      }
-
-      if (ever('answer_viewed')) {
-        reveal(answer);
-      }
-
-      if (ever('solution_viewed')) {
-        solutionParts.forEach(reveal);
-      }
-
-
-      const count = attempts().length;
-      const last = lastAttempt();
-      
-      // Apply status colours directly
-      status.style.fontWeight = '600';
-      
-      if (count === 0) {
-      
-        status.textContent = 'Not started';
-        status.style.backgroundColor = '#f0f1f2';
-        status.style.color = '#58616b';
-      
-      } else if (last?.is_correct) {
-      
-        status.textContent = '✓ Correct';
-        status.style.backgroundColor = '#dff3e8';
-        status.style.color = '#276749';
-      
-      } else if (count >= 2) {
-      
-        status.textContent = 'Practising';
-        status.style.backgroundColor = '#e8eff8';
-        status.style.color = '#4b6485';
-      
+      choices.replaceChildren();reviewActions.replaceChildren();help.replaceChildren();
+      help.append(button('Show hint',showHint));
+      videoUrls.forEach((url,i)=>help.append(button(
+        videoUrls.length===1?'Show video':`Show video (${String.fromCharCode(97+i)})`,
+        ()=>openVideo(url)
+      )));
+      if(hasEvent('hint_viewed'))hints.forEach(show);
+      if(hasEvent('answer_viewed'))revealAnswer();
+      // Prevent showing a solution before a pending difficulty report is submitted.
+      const count=attempts().length;
+      const last=lastAttempt();
+      const needsDecision=count===1&&!last.is_correct&&!decision();
+      const needsReason=decision()==='show_solution'&&!reason();
+      if(hasEvent('solution_viewed')&&!needsReason)revealSolution();
+      const blocked=busy||needsDecision||needsReason;
+      check.disabled=blocked;inputs.forEach(i=>i.disabled=blocked);
+      check.textContent='Check answer';
+      if(practiceResult!==null) {
+        setStatus('Practising','#e8eff8','#4b6485');
+        setFeedback(practiceResult?'✓ Correct! Well done.':'✕ Not quite! Give it another try.',
+          practiceResult?'is-correct':'is-incorrect');
+      } else if(count===0) {
+        setStatus('Not started','#f0f1f2','#58616b');setFeedback('');
+      } else if(last.is_correct) {
+        setStatus('✓ Correct','#dff3e8','#276749');
+        setFeedback('✓ Correct! Well done.','is-correct');
+      } else if(count>=2) {
+        setStatus('Practising','#e8eff8','#4b6485');
+        setFeedback('You can keep practising as many times as you like.');
       } else {
-      
-        status.textContent = 'Try again';
-        status.style.backgroundColor = '#fff2d9';
-        status.style.color = '#986719';
-      
+        setStatus('Try again','#fff2d9','#986719');
+        setFeedback('');
       }
-
-
-      const needsDecision =
-        count > 0 &&
-        count < 2 &&
-        !last.is_correct &&
-        !decisionAfterLast();
-
-      const decision =
-        decisionAfterLast()?.decision_after_error;
-
-      const needsReason =
-        decision === 'show_solution' &&
-        !reasonAfterLast();
-
-      const allowInput =
-        !needsDecision &&
-        !needsReason;
-
-      check.disabled =
-        !allowInput || busy;
-
-      inputs.forEach(i => {
-        i.disabled = !allowInput;
-      });
-
-      check.textContent =
-        count >= 2
-          ? 'Check answer (free practice)'
-          : 'Check answer';
-
-      if (needsDecision) {
-
-        feedback.textContent = '';
-      
-        const panel = createOptionBox(
-          'Not quite! What would you like to do next?'
-        );
-      
-        const optionButtons = document.createElement('div');
-      
-        optionButtons.style.cssText = `
-          display: flex;
-          flex-direction: column;
-          align-items: stretch;
-          gap: 8px;
-        `;
-      
-        const options = [
-          [
-            'I have no idea — show me the solution',
-            () => chooseDecision('show_solution')
-          ],
-          [
-            'Let me try again',
-            () => chooseDecision('try_again')
-          ],
-          [
-            'Show correct answer',
-            () => chooseDecision('show_answer')
-          ]
-        ];
-      
-        options.forEach(([label, callback]) => {
-      
-          const button = makeButton(label, callback);
-      
-          button.style.cssText += `
-            display: block;
-            width: 100%;
-            margin: 0;
-            text-align: left;
-            background: white;
-            padding: 11px 14px;
-          `;
-      
-          optionButtons.append(button);
-        });
-      
-        panel.append(optionButtons);
-        choices.append(panel);
-      
-      } else if (needsReason) {
-      
-        feedback.textContent = '';
-      
-        choices.append(createRadioFeedback());
-      
-      } else if (last?.is_correct) {
-
-        feedback.textContent =
-          'Correct! You can review the ' +
-          'answer or worked solution.';
-
-      } else if (count >= 2) {
-
-        feedback.textContent =
-          'You can keep practising ' +
-          'as many times as you like.';
-
-      } else {
-
-        feedback.textContent = '';
-      }
-
-      if (
-        (last?.is_correct || count >= 2) &&
-        !needsDecision &&
-        !needsReason
-      ) {
-
-        addChoices(reviewActions, [
-          [
-            'Show correct answer',
-            showAnswer
-          ],
-          [
-            'Show solution',
-            showSolution
-          ]
-        ]);
+      if(needsDecision) {
+        setFeedback('');choices.append(actionPanel());
+      } else if(needsReason) {
+        setFeedback('');choices.append(difficultyPanel());
+      } else if(last && (last.is_correct || count>=2)) {
+        reviewActions.append(button('Show correct answer',showAnswer));
+        reviewActions.append(button('Show solution',showSolution));
       }
     }
-
-    // =====================================================
-    // 21. CHECK STUDENT ANSWERS
-    // =====================================================
-
     async function checkAnswer() {
-
-      if (busy || check.disabled) return;
-
-      const values = inputs.map(
-        input => input.value.trim()
-      );
-
-      if (
-        values.some(
-          v =>
-            v === '' ||
-            !Number.isFinite(Number(v))
-        )
-      ) {
-
-        feedback.textContent =
-          'Please enter all numeric answers.';
-
-        return;
+      if(busy||check.disabled) return;
+      const values=inputs.map(i=>i.value.trim());
+      if(values.some(v=>!v||!Number.isFinite(Number(v)))) {
+        setFeedback('Please enter all numeric answers.','is-incorrect');return;
       }
-
-      const correct = values.every(
-        (value, index) =>
-          Math.abs(
-            Number(value) -
-            config.fields[index].answer
-          ) <= config.fields[index].tolerance
+      const correct=values.every((value,index)=>
+        Math.abs(Number(value)-config.fields[index][1])<=config.fields[index][2]
       );
-
-      // Only the first two attempts are recorded.
-
-      if (attempts().length < 2) {
-
-        const saved = await save({
-
-          event_type: 'attempt',
-
-          attempt_number:
-            attempts().length + 1,
-
-          answer_value:
-            JSON.stringify(values),
-
-          is_correct: correct,
-
-          is_scored_attempt: true,
-
-          help_before_attempt:
-            ever('hint_viewed') ||
-            ever('video_opened')
+      if(attempts().length<2) {
+        const saved=await save({
+          event_type:'attempt',attempt_number:attempts().length+1,
+          answer_value:JSON.stringify(values),is_correct:correct,
+          is_scored_attempt:true,
+          help_before_attempt:hasEvent('hint_viewed')||hasEvent('video_opened')
         });
-
-        if (!saved) {
-          render();
-          return;
-        }
-
-        window.dispatchEvent(
-          new Event('civil202-progress-updated')
-        );
-
-        inputs.forEach(i => {
-          i.value = '';
-        });
-
-        render();
-
+        if(!saved){render();return;}
+        inputs.forEach(i=>i.value='');notify();render();
       } else {
-
-        // Attempts 3+ are free practice.
-        // They are not saved to Supabase.
-
-          feedback.textContent = correct
-          ? 'Correct! Well done.'
-          : 'Not quite! Give it another try.';
-      
-        feedback.classList.toggle('is-correct', correct);
-        feedback.classList.toggle('is-incorrect', !correct);
-      
-        if (correct) {
-
-          reviewActions.replaceChildren();
-
-          addChoices(reviewActions, [
-            [
-              'Show correct answer',
-              showAnswer
-            ],
-            [
-              'Show solution',
-              showSolution
-            ]
-          ]);
-        }
+        // Later attempts are available to students but not stored as scored attempts.
+        practiceResult=correct;
+        render();
       }
     }
-
     render();
   }
-
 })();

@@ -3,12 +3,12 @@
   "total_questions": 26,
   "notes": [
     "Inventory generated from provided HTML; answer strings are raw text for review, NOT validated numeric checkers.",
-    "Existing pilot IDs preserved for Lecture 2 Questions 1-3.",
+    "IDs use m1_l{lecture}_q{number:02d}; the old pilot IDs are no longer used in this inventory.",
     "Numerical answers, units and solution content require manual verification before release."
   ],
   "questions": [
     {
-      "id": "  'm1_l2_q01',
+      "id": "m1_l2_q01",
       "lecture": 2,
       "question_number": 1,
       "topic": "Basic fluid properties",
