@@ -8,7 +8,7 @@
   ],
   "questions": [
     {
-      "id": "module1_basic_properties_q1",
+      "id": "  'm1_l2_q01',
       "lecture": 2,
       "question_number": 1,
       "topic": "Basic fluid properties",
@@ -22,7 +22,7 @@
       "status": "needs_manual_validation"
     },
     {
-      "id": "module1_basic_properties_q2",
+      "id": "m1_l2_q02",
       "lecture": 2,
       "question_number": 2,
       "topic": "Basic fluid properties",
@@ -36,7 +36,7 @@
       "status": "needs_manual_validation"
     },
     {
-      "id": "module1_basic_properties_q3",
+      "id": "m1_l2_q03",
       "lecture": 2,
       "question_number": 3,
       "topic": "Basic fluid properties",
